@@ -1,0 +1,503 @@
+{
+  "benchmark_now_iso": "2026-12-03T10:00:00+07:00",
+  "bi_queries": [
+    {
+      "id": "BI-01",
+      "lang": "vi",
+      "question": "Tổng chi phí công tác tháng 12/2026 là bao nhiêu?",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "COST_SUMMARY",
+        "group_by": null,
+        "filters": {
+          "month": "2026-12"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 30,
+        "total_cost_vnd": 123800000,
+        "missing_price_trips": 4
+      }
+    },
+    {
+      "id": "BI-02",
+      "lang": "vi",
+      "question": "Thống kê chi phí công tác tháng 11/2026.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "COST_SUMMARY",
+        "group_by": null,
+        "filters": {
+          "month": "2026-11"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 20,
+        "total_cost_vnd": 82100000,
+        "missing_price_trips": 2
+      }
+    },
+    {
+      "id": "BI-03",
+      "lang": "vi",
+      "question": "Phân bổ chi phí và số chuyến bay theo từng phòng ban.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "GROUP_BY_DEPARTMENT",
+        "group_by": "department",
+        "filters": {}
+      },
+      "expected_stats": {
+        "matched_count": 50,
+        "total_cost_vnd": 205900000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-04",
+      "lang": "vi",
+      "question": "Thống kê số lượng chuyến bay và tổng tiền theo từng hãng hàng không.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "GROUP_BY_AIRLINE",
+        "group_by": "airline",
+        "filters": {}
+      },
+      "expected_stats": {
+        "matched_count": 50,
+        "total_cost_vnd": 205900000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-05",
+      "lang": "vi",
+      "question": "Thống kê các chuyến công tác theo điểm đến.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "GROUP_BY_DESTINATION",
+        "group_by": "arrival_city",
+        "filters": {}
+      },
+      "expected_stats": {
+        "matched_count": 50,
+        "total_cost_vnd": 205900000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-06",
+      "lang": "vi",
+      "question": "Liệt kê các vé máy bay chưa rõ giá để kế toán đối soát.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "MISSING_PRICE_AUDIT",
+        "group_by": null,
+        "filters": {
+          "missing_price_only": true
+        }
+      },
+      "expected_stats": {
+        "matched_count": 6,
+        "total_cost_vnd": 0,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-07",
+      "lang": "vi",
+      "question": "Các chuyến bay sắp khởi hành trong 7 ngày tới là những chuyến nào?",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "UPCOMING_FLIGHTS",
+        "group_by": null,
+        "filters": {
+          "upcoming_days": 7
+        }
+      },
+      "expected_stats": {
+        "matched_count": 6,
+        "total_cost_vnd": 22400000,
+        "missing_price_trips": 1
+      }
+    },
+    {
+      "id": "BI-08",
+      "lang": "vi",
+      "question": "Tổng chi phí công tác của phòng Kỹ Thuật là bao nhiêu?",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "COST_SUMMARY",
+        "group_by": null,
+        "filters": {
+          "department": "Kỹ Thuật"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 13,
+        "total_cost_vnd": 31550000,
+        "missing_price_trips": 0
+      }
+    },
+    {
+      "id": "BI-09",
+      "lang": "vi",
+      "question": "Thống kê các chuyến bay đi Hà Nội (HAN).",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "LIST_TRIPS",
+        "group_by": null,
+        "filters": {
+          "destination": "HAN"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 13,
+        "total_cost_vnd": 12950000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-10",
+      "lang": "vi",
+      "question": "Có bao nhiêu chuyến bay của hãng Vietnam Airlines?",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "LIST_TRIPS",
+        "group_by": null,
+        "filters": {
+          "airline": "Vietnam Airlines"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 13,
+        "total_cost_vnd": 12950000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-11",
+      "lang": "vi",
+      "question": "Liệt kê các vé hạng Business đã đặt.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "LIST_TRIPS",
+        "group_by": null,
+        "filters": {
+          "ticket_class": "Business"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 12,
+        "total_cost_vnd": 71400000,
+        "missing_price_trips": 0
+      }
+    },
+    {
+      "id": "BI-12",
+      "lang": "vi",
+      "question": "Tổng quan chi phí công tác toàn công ty hiện tại.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "GENERAL_STATS",
+        "group_by": null,
+        "filters": {}
+      },
+      "expected_stats": {
+        "matched_count": 50,
+        "total_cost_vnd": 205900000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-13",
+      "lang": "vi",
+      "question": "Chi phí các chuyến công tác đi Singapore (SIN) là bao nhiêu?",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "COST_SUMMARY",
+        "group_by": null,
+        "filters": {
+          "destination": "SIN"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 6,
+        "total_cost_vnd": 51000000,
+        "missing_price_trips": 0
+      }
+    },
+    {
+      "id": "BI-14",
+      "lang": "vi",
+      "question": "Phòng Kinh Doanh có những chuyến bay nào trong tháng 12/2026?",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "LIST_TRIPS",
+        "group_by": null,
+        "filters": {
+          "department": "Kinh Doanh",
+          "month": "2026-12"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 7,
+        "total_cost_vnd": 8700000,
+        "missing_price_trips": 4
+      }
+    },
+    {
+      "id": "BI-15",
+      "lang": "vi",
+      "question": "Thống kê các chuyến bay hạng Business trong tháng 12/2026.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "LIST_TRIPS",
+        "group_by": null,
+        "filters": {
+          "ticket_class": "Business",
+          "month": "2026-12"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 7,
+        "total_cost_vnd": 39100000,
+        "missing_price_trips": 0
+      }
+    },
+    {
+      "id": "BI-16",
+      "lang": "vi",
+      "question": "Đếm số vé chưa rõ giá của hãng Vietnam Airlines.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "MISSING_PRICE_AUDIT",
+        "group_by": null,
+        "filters": {
+          "airline": "Vietnam Airlines",
+          "missing_price_only": true
+        }
+      },
+      "expected_stats": {
+        "matched_count": 6,
+        "total_cost_vnd": 0,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-17",
+      "lang": "en",
+      "question": "Show total corporate travel cost in December 2026.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "COST_SUMMARY",
+        "group_by": null,
+        "filters": {
+          "month": "2026-12"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 30,
+        "total_cost_vnd": 123800000,
+        "missing_price_trips": 4
+      }
+    },
+    {
+      "id": "BI-18",
+      "lang": "en",
+      "question": "Break down travel trips and spend by airline.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "GROUP_BY_AIRLINE",
+        "group_by": "airline",
+        "filters": {}
+      },
+      "expected_stats": {
+        "matched_count": 50,
+        "total_cost_vnd": 205900000,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-19",
+      "lang": "en",
+      "question": "Audit all trips missing ticket prices.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "MISSING_PRICE_AUDIT",
+        "group_by": null,
+        "filters": {
+          "missing_price_only": true
+        }
+      },
+      "expected_stats": {
+        "matched_count": 6,
+        "total_cost_vnd": 0,
+        "missing_price_trips": 6
+      }
+    },
+    {
+      "id": "BI-20",
+      "lang": "en",
+      "question": "List all Business class flights to Singapore.",
+      "ground_truth_plan": {
+        "is_bi_query": true,
+        "query_type": "LIST_TRIPS",
+        "group_by": null,
+        "filters": {
+          "ticket_class": "Business",
+          "destination": "SIN"
+        }
+      },
+      "expected_stats": {
+        "matched_count": 6,
+        "total_cost_vnd": 51000000,
+        "missing_price_trips": 0
+      }
+    }
+  ],
+  "pr_prompts": [
+    {
+      "id": "PR-01",
+      "text": "Cho mình xin phép đi công tác Hà Nội ngày 2026-12-20 đến 2026-12-22 để gặp khách hàng khối ngân hàng, dự trù 4500000 VND.",
+      "expected": {
+        "is_pr_request": true,
+        "destination_keywords": [
+          "hà nội",
+          "ha noi",
+          "hanoi",
+          "han"
+        ],
+        "departure_date": "2026-12-20"
+      }
+    },
+    {
+      "id": "PR-02",
+      "text": "Đề xuất đặt vé máy bay đi Đà Nẵng ngày 2026-12-18 tham dự hội thảo công nghệ AWS, chi phí dự kiến 3000000.",
+      "expected": {
+        "is_pr_request": true,
+        "destination_keywords": [
+          "đà nẵng",
+          "da nang",
+          "danang",
+          "dad"
+        ],
+        "departure_date": "2026-12-18"
+      }
+    },
+    {
+      "id": "PR-03",
+      "text": "Xin duyệt công tác Singapore ngày 2026-12-25 về ngày 2026-12-28 để họp đối tác chiến lược.",
+      "expected": {
+        "is_pr_request": true,
+        "destination_keywords": [
+          "singapore",
+          "sin"
+        ],
+        "departure_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "PR-04",
+      "text": "Mình cần đặt vé bay ra Phú Quốc ngày 2026-12-19 để khảo sát chi nhánh mới, ngân sách 3500000 VND.",
+      "expected": {
+        "is_pr_request": true,
+        "destination_keywords": [
+          "phú quốc",
+          "phu quoc",
+          "pqc"
+        ],
+        "departure_date": "2026-12-19"
+      }
+    },
+    {
+      "id": "PR-05",
+      "text": "Requesting approval for a business trip to Tokyo on 2026-12-27 returning 2026-12-30 for partner onboarding.",
+      "expected": {
+        "is_pr_request": true,
+        "destination_keywords": [
+          "tokyo",
+          "nrt",
+          "hnd"
+        ],
+        "departure_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "PR-06",
+      "text": "Xin tạo PR đặt vé đi Kuala Lumpur ngày 2026-12-21 kiểm tra vận hành kho.",
+      "expected": {
+        "is_pr_request": true,
+        "destination_keywords": [
+          "kuala lumpur",
+          "kul"
+        ],
+        "departure_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "PR-07",
+      "text": "Chào buổi sáng mọi người, hôm nay team họp lúc mấy giờ vậy?",
+      "expected": {
+        "is_pr_request": false
+      }
+    },
+    {
+      "id": "PR-08",
+      "text": "Cảm ơn bạn nhé, mình đã nhận được email hướng dẫn rồi.",
+      "expected": {
+        "is_pr_request": false
+      }
+    }
+  ],
+  "edit_prompts": [
+    {
+      "id": "EDIT-01",
+      "userText": "Đổi chuyến TRIP-202612-021 sang số hiệu VN216 và giờ cất cánh thành 2026-12-12 14:30 giúp mình.",
+      "existingTrip": {
+        "trip_id": "TRIP-202612-021",
+        "passenger_name": "Nguyen Van A",
+        "airline": "Vietnam Airlines",
+        "flight_number": "VN214",
+        "departure_iata": "SGN",
+        "arrival_iata": "HAN",
+        "departure_time": "2026-12-12 08:30",
+        "arrival_time": "2026-12-12 10:40",
+        "pnr": "ABC123",
+        "ticket_class": "Economy",
+        "ticket_price": "1850000"
+      },
+      "expected": {
+        "is_edit_request": true,
+        "updated_fields": {
+          "flight_number": "VN216",
+          "departure_time": "2026-12-12 14:30"
+        }
+      }
+    },
+    {
+      "id": "EDIT-02",
+      "userText": "Cập nhật hạng vé chuyến TRIP-202612-022 lên Business và giá vé thành 4500000.",
+      "existingTrip": {
+        "trip_id": "TRIP-202612-022",
+        "passenger_name": "Tran Thi B",
+        "airline": "Bamboo Airways",
+        "flight_number": "QH204",
+        "departure_iata": "HAN",
+        "arrival_iata": "PQC",
+        "departure_time": "2026-12-14 09:00",
+        "arrival_time": "2026-12-14 11:10",
+        "pnr": "XYZ789",
+        "ticket_class": "Economy",
+        "ticket_price": "2900000"
+      },
+      "expected": {
+        "is_edit_request": true,
+        "updated_fields": {
+          "ticket_class": "Business",
+          "ticket_price": "4500000"
+        }
+      }
+    }
+  ]
+}

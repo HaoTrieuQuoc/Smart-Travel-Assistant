@@ -1,0 +1,1650 @@
+{
+  "generated_at": "2026-12-03T16:50:53.767Z",
+  "mode": "full-offline-and-live-ai",
+  "offline_systems": {
+    "lambda_package_bytes": 41979,
+    "lambda_package_kb": 41,
+    "zero_lambda_node_modules": true,
+    "fast_ack_webhook": {
+      "count": 1000,
+      "min_ms": 0.01,
+      "mean_ms": 0.01,
+      "p50_ms": 0.01,
+      "p95_ms": 0.01,
+      "p99_ms": 0.03,
+      "max_ms": 0.47,
+      "success_200_count": 1000,
+      "throughput_rps": 65005.6
+    },
+    "bi_engine_1k_trips": {
+      "count": 100,
+      "min_ms": 0.2,
+      "mean_ms": 172.46,
+      "p50_ms": 1,
+      "p95_ms": 908.65,
+      "p99_ms": 1028.43,
+      "max_ms": 1226.22
+    },
+    "bi_engine_10k_trips": {
+      "count": 100,
+      "min_ms": 1.82,
+      "mean_ms": 1882.99,
+      "p50_ms": 9.79,
+      "p95_ms": 8985.15,
+      "p99_ms": 10410.79,
+      "max_ms": 21718.23
+    },
+    "pdf_text_extraction": {
+      "count": 1000,
+      "min_ms": 0.02,
+      "mean_ms": 0.23,
+      "p50_ms": 0.04,
+      "p95_ms": 0.12,
+      "p99_ms": 0.41,
+      "max_ms": 166.31
+    }
+  },
+  "live_ai_eval": {
+    "models": {
+      "vision_ocr": "nvidia/nemotron-3.5-super-vl:free",
+      "nlp_and_bi": "@preset/free-model-stack"
+    },
+    "classification_and_ocr": {
+      "total_files": 20,
+      "positives": 12,
+      "negatives": 8,
+      "confusion_matrix": {
+        "tp": 11,
+        "fp": 0,
+        "tn": 8,
+        "fn": 1
+      },
+      "classification_accuracy_pct": 95,
+      "precision_pct": 100,
+      "recall_pct": 91.67,
+      "f1_pct": 95.65,
+      "non_ticket_rejection_rate_pct": 100,
+      "field_level_exact_match_pct": 100,
+      "field_checks_passed": 88,
+      "field_checks_total": 88,
+      "per_field_accuracy": {
+        "passenger_name": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "flight_number": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "departure_iata": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "arrival_iata": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "departure_time": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "pnr": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "ticket_class": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        },
+        "ticket_price": {
+          "matched": 11,
+          "total": 11,
+          "accuracy_pct": 100
+        }
+      },
+      "image_ocr_latency": {
+        "count": 14,
+        "min_ms": 1705.61,
+        "mean_ms": 3407.28,
+        "p50_ms": 2215.66,
+        "p95_ms": 17663.25,
+        "p99_ms": 17663.25,
+        "max_ms": 17663.25
+      },
+      "pdf_llm_extraction_latency": {
+        "count": 5,
+        "min_ms": 3823.5,
+        "mean_ms": 9035.19,
+        "p50_ms": 10515.1,
+        "p95_ms": 14356.19,
+        "p99_ms": 14356.19,
+        "max_ms": 14356.19
+      },
+      "details": [
+        {
+          "id": "ticket_01",
+          "file": "ticket_01_vn_domestic.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 3200.8,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Nguyen Minh Anh",
+              "got": "Nguyen Minh Anh",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "VN214",
+              "got": "VN214",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "HAN",
+              "got": "HAN",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-10 08:30",
+              "got": "2026-12-10 08:30",
+              "match": true
+            },
+            "pnr": {
+              "expected": "VN8K2P",
+              "got": "VN8K2P",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "1850000",
+              "got": "1850000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_02",
+          "file": "ticket_02_vj_dad.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 17663.3,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Tran Thi Thu Ha",
+              "got": "Tran Thi Thu Ha",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "VJ132",
+              "got": "VJ132",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "DAD",
+              "got": "DAD",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-12 14:15",
+              "got": "2026-12-12 14:15",
+              "match": true
+            },
+            "pnr": {
+              "expected": "VJ9M4T",
+              "got": "VJ9M4T",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "1290000",
+              "got": "1290000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_03",
+          "file": "ticket_03_qh_pqc_business.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 2541.3,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Le Quoc Bao",
+              "got": "Le Quoc Bao",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "QH204",
+              "got": "QH204",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "HAN",
+              "got": "HAN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "PQC",
+              "got": "PQC",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-14 09:00",
+              "got": "2026-12-14 09:00",
+              "match": true
+            },
+            "pnr": {
+              "expected": "QH7B5N",
+              "got": "QH7B5N",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Business",
+              "got": "Business",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "4200000",
+              "got": "4200000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_04",
+          "file": "ticket_04_ak_kul_noprice.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 2717.7,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Pham Hoang Nam",
+              "got": "Pham Hoang Nam",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "AK521",
+              "got": "AK521",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "KUL",
+              "got": "KUL",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-16 11:25",
+              "got": "2026-12-16 11:25",
+              "match": true
+            },
+            "pnr": {
+              "expected": "AK3X9Q",
+              "got": "AK3X9Q",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "Chưa rõ",
+              "got": "Chưa rõ",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_05",
+          "file": "ticket_05_sq_sin_business.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 2217.6,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Vo Thanh Tung",
+              "got": "Vo Thanh Tung",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "SQ177",
+              "got": "SQ177",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "SIN",
+              "got": "SIN",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-18 12:15",
+              "got": "2026-12-18 12:15",
+              "match": true
+            },
+            "pnr": {
+              "expected": "SQ6L8W",
+              "got": "SQ6L8W",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Business",
+              "got": "Business",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "9650000",
+              "got": "9650000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_06",
+          "file": "ticket_06_nh_nrt.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 1930.5,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Doan Ngoc Mai",
+              "got": "Doan Ngoc Mai",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "NH834",
+              "got": "NH834",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "NRT",
+              "got": "NRT",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-20 07:05",
+              "got": "2026-12-20 07:05",
+              "match": true
+            },
+            "pnr": {
+              "expected": "NH4R7Y",
+              "got": "NH4R7Y",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "12400000",
+              "got": "12400000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_07",
+          "file": "ticket_07_ke_icn_noprice.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 2215.7,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Hoang Duc Thinh",
+              "got": "Hoang Duc Thinh",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "KE476",
+              "got": "KE476",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "HAN",
+              "got": "HAN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "ICN",
+              "got": "ICN",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-21 23:30",
+              "got": "2026-12-21 23:30",
+              "match": true
+            },
+            "pnr": {
+              "expected": "KE5V2M",
+              "got": "KE5V2M",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "Chưa rõ",
+              "got": "Chưa rõ",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_08",
+          "file": "ticket_08_vn_pqc.png",
+          "type": "image",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 2504.3,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Bui Khanh Linh",
+              "got": "Bui Khanh Linh",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "VN1825",
+              "got": "VN1825",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "PQC",
+              "got": "PQC",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-23 16:40",
+              "got": "2026-12-23 16:40",
+              "match": true
+            },
+            "pnr": {
+              "expected": "VN2Z8C",
+              "got": "VN2Z8C",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "1620000",
+              "got": "1620000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_09",
+          "file": "ticket_09_pdf_vn_han.pdf",
+          "type": "pdf",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 10515.1,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Dang Van Hung",
+              "got": "Dang Van Hung",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "VN240",
+              "got": "VN240",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "HAN",
+              "got": "HAN",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-11 10:00",
+              "got": "2026-12-11 10:00",
+              "match": true
+            },
+            "pnr": {
+              "expected": "VN4D9K",
+              "got": "VN4D9K",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "2150000",
+              "got": "2150000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_10",
+          "file": "ticket_10_pdf_sq_sin.pdf",
+          "type": "pdf",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 14356.2,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Trinh My Linh",
+              "got": "Trinh My Linh",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "SQ185",
+              "got": "SQ185",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "SGN",
+              "got": "SGN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "SIN",
+              "got": "SIN",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-15 15:55",
+              "got": "2026-12-15 15:55",
+              "match": true
+            },
+            "pnr": {
+              "expected": "SQ9P3J",
+              "got": "SQ9P3J",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Business",
+              "got": "Business",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "10800000",
+              "got": "10800000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "ticket_11",
+          "file": "ticket_11_pdf_vj_dad_noprice.pdf",
+          "type": "pdf",
+          "expected_positive": true,
+          "predicted_positive": false,
+          "elapsed_ms": 0,
+          "error": "No content returned: \n         \n\n         \n\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796316180-8XQGFwZd9REsdsXA19lk\",\"object\":\"chat.completion\",\"created\":1796316181,\"model\":\"nvidia/nemotron-3.5-super-vl:free",
+          "field_matches": {}
+        },
+        {
+          "id": "ticket_12",
+          "file": "ticket_12_pdf_nh_nrt.pdf",
+          "type": "pdf",
+          "expected_positive": true,
+          "predicted_positive": true,
+          "elapsed_ms": 3823.5,
+          "error": null,
+          "field_matches": {
+            "passenger_name": {
+              "expected": "Ly Thanh Son",
+              "got": "Ly Thanh Son",
+              "match": true
+            },
+            "flight_number": {
+              "expected": "NH892",
+              "got": "NH892",
+              "match": true
+            },
+            "departure_iata": {
+              "expected": "HAN",
+              "got": "HAN",
+              "match": true
+            },
+            "arrival_iata": {
+              "expected": "NRT",
+              "got": "NRT",
+              "match": true
+            },
+            "departure_time": {
+              "expected": "2026-12-19 00:35",
+              "got": "2026-12-19 00:35",
+              "match": true
+            },
+            "pnr": {
+              "expected": "NH2W6E",
+              "got": "NH2W6E",
+              "match": true
+            },
+            "ticket_class": {
+              "expected": "Economy",
+              "got": "Economy",
+              "match": true
+            },
+            "ticket_price": {
+              "expected": "13500000",
+              "got": "13500000",
+              "match": true
+            }
+          }
+        },
+        {
+          "id": "neg_01",
+          "file": "neg_01_receipt.png",
+          "type": "image",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 2050.7,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_02",
+          "file": "neg_02_hotel.png",
+          "type": "image",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 1705.6,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_03",
+          "file": "neg_03_bus_ticket.png",
+          "type": "image",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 1775.5,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_04",
+          "file": "neg_04_chat.png",
+          "type": "image",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 1893.8,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_05",
+          "file": "neg_05_landscape.png",
+          "type": "image",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 3354.5,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_06",
+          "file": "neg_06_architecture.png",
+          "type": "image",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 1930.7,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_07",
+          "file": "neg_07_restaurant_pdf.pdf",
+          "type": "pdf",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 12178.5,
+          "error": null,
+          "field_matches": {}
+        },
+        {
+          "id": "neg_08",
+          "file": "neg_08_contract_pdf.pdf",
+          "type": "pdf",
+          "expected_positive": false,
+          "predicted_positive": false,
+          "elapsed_ms": 4302.6,
+          "error": null,
+          "field_matches": {}
+        }
+      ]
+    },
+    "bi_query_planner_and_execution": {
+      "total_queries": 20,
+      "json_valid_count": 20,
+      "json_validity_pct": 100,
+      "intent_match_count": 17,
+      "intent_accuracy_pct": 85,
+      "e2e_exact_answer_count": 20,
+      "e2e_exact_answer_pct": 100,
+      "arithmetic_error_count": 0,
+      "latency": {
+        "count": 20,
+        "min_ms": 3030.62,
+        "mean_ms": 12535.43,
+        "p50_ms": 9351.01,
+        "p95_ms": 25339.37,
+        "p99_ms": 54955.26,
+        "max_ms": 54955.26
+      },
+      "details": [
+        {
+          "id": "BI-01",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 30,
+            "total_cost_vnd": 123800000,
+            "missing_price_trips": 4
+          },
+          "got": {
+            "matched_count": 30,
+            "total_cost_vnd": 123800000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "COST_SUMMARY",
+            "group_by": "month",
+            "filters": {
+              "month": "2026-12",
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 9351,
+          "error": null
+        },
+        {
+          "id": "BI-02",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 20,
+            "total_cost_vnd": 82100000,
+            "missing_price_trips": 2
+          },
+          "got": {
+            "matched_count": 20,
+            "total_cost_vnd": 82100000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "COST_SUMMARY",
+            "group_by": "month",
+            "filters": {
+              "month": "2026-11",
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 10476.6,
+          "error": null
+        },
+        {
+          "id": "BI-03",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "GROUP_BY_DEPARTMENT",
+            "group_by": "department",
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 16754.5,
+          "error": null
+        },
+        {
+          "id": "BI-04",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "GROUP_BY_AIRLINE",
+            "group_by": "airline",
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 13719.2,
+          "error": null
+        },
+        {
+          "id": "BI-05",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "GROUP_BY_DESTINATION",
+            "group_by": "arrival_city",
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 25339.4,
+          "error": null
+        },
+        {
+          "id": "BI-06",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 6,
+            "total_cost_vnd": 0,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 6,
+            "total_cost_vnd": 0
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "MISSING_PRICE_AUDIT",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": true,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 4187.2,
+          "error": null
+        },
+        {
+          "id": "BI-07",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 6,
+            "total_cost_vnd": 22400000,
+            "missing_price_trips": 1
+          },
+          "got": {
+            "matched_count": 6,
+            "total_cost_vnd": 22400000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "UPCOMING_FLIGHTS",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": 7
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 6706.1,
+          "error": null
+        },
+        {
+          "id": "BI-08",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 13,
+            "total_cost_vnd": 31550000,
+            "missing_price_trips": 0
+          },
+          "got": {
+            "matched_count": 13,
+            "total_cost_vnd": 31550000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "COST_SUMMARY",
+            "group_by": "department",
+            "filters": {
+              "month": null,
+              "department": "Kỹ Thuật",
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 3030.6,
+          "error": null
+        },
+        {
+          "id": "BI-09",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 13,
+            "total_cost_vnd": 12950000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 13,
+            "total_cost_vnd": 12950000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "LIST_TRIPS",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": "HAN",
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 11770.3,
+          "error": null
+        },
+        {
+          "id": "BI-10",
+          "lang": "vi",
+          "json_valid": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 13,
+            "total_cost_vnd": 12950000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 13,
+            "total_cost_vnd": 12950000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "GROUP_BY_AIRLINE",
+            "group_by": "airline",
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": "Vietnam Airlines",
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 9175.8,
+          "error": null
+        },
+        {
+          "id": "BI-11",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 12,
+            "total_cost_vnd": 71400000,
+            "missing_price_trips": 0
+          },
+          "got": {
+            "matched_count": 12,
+            "total_cost_vnd": 71400000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "LIST_TRIPS",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": "Business",
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 4191.4,
+          "error": null
+        },
+        {
+          "id": "BI-12",
+          "lang": "vi",
+          "json_valid": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "COST_SUMMARY",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 7489.9,
+          "error": null
+        },
+        {
+          "id": "BI-13",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 6,
+            "total_cost_vnd": 51000000,
+            "missing_price_trips": 0
+          },
+          "got": {
+            "matched_count": 6,
+            "total_cost_vnd": 51000000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "COST_SUMMARY",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": "SIN",
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 4886,
+          "error": null
+        },
+        {
+          "id": "BI-14",
+          "lang": "vi",
+          "json_valid": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 7,
+            "total_cost_vnd": 8700000,
+            "missing_price_trips": 4
+          },
+          "got": {
+            "matched_count": 7,
+            "total_cost_vnd": 8700000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "GROUP_BY_DEPARTMENT",
+            "group_by": "department",
+            "filters": {
+              "month": "2026-12",
+              "department": "Kinh Doanh",
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 13848.5,
+          "error": null
+        },
+        {
+          "id": "BI-15",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 7,
+            "total_cost_vnd": 39100000,
+            "missing_price_trips": 0
+          },
+          "got": {
+            "matched_count": 7,
+            "total_cost_vnd": 39100000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "LIST_TRIPS",
+            "group_by": null,
+            "filters": {
+              "month": "2026-12",
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": "Business",
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 54955.3,
+          "error": null
+        },
+        {
+          "id": "BI-16",
+          "lang": "vi",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 6,
+            "total_cost_vnd": 0,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 6,
+            "total_cost_vnd": 0
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "MISSING_PRICE_AUDIT",
+            "group_by": "airline",
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": "Vietnam Airlines",
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": true,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 18437.2,
+          "error": null
+        },
+        {
+          "id": "BI-17",
+          "lang": "en",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 30,
+            "total_cost_vnd": 123800000,
+            "missing_price_trips": 4
+          },
+          "got": {
+            "matched_count": 30,
+            "total_cost_vnd": 123800000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "COST_SUMMARY",
+            "group_by": null,
+            "filters": {
+              "month": "2026-12",
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 6086.7,
+          "error": null
+        },
+        {
+          "id": "BI-18",
+          "lang": "en",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 50,
+            "total_cost_vnd": 205900000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "GROUP_BY_AIRLINE",
+            "group_by": "airline",
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 15046.2,
+          "error": null
+        },
+        {
+          "id": "BI-19",
+          "lang": "en",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 6,
+            "total_cost_vnd": 0,
+            "missing_price_trips": 6
+          },
+          "got": {
+            "matched_count": 6,
+            "total_cost_vnd": 0
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "MISSING_PRICE_AUDIT",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": null,
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": null,
+              "missing_price_only": true,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 10347.8,
+          "error": null
+        },
+        {
+          "id": "BI-20",
+          "lang": "en",
+          "json_valid": true,
+          "intent_ok": true,
+          "exact_answer_ok": true,
+          "expected": {
+            "matched_count": 6,
+            "total_cost_vnd": 51000000,
+            "missing_price_trips": 0
+          },
+          "got": {
+            "matched_count": 6,
+            "total_cost_vnd": 51000000
+          },
+          "plan_got": {
+            "is_bi_query": true,
+            "query_type": "LIST_TRIPS",
+            "group_by": null,
+            "filters": {
+              "month": null,
+              "department": null,
+              "destination": "Singapore",
+              "airline": null,
+              "passenger_name": null,
+              "ticket_class": "Business",
+              "missing_price_only": false,
+              "upcoming_days": null
+            },
+            "limit": 10
+          },
+          "elapsed_ms": 4909.1,
+          "error": null
+        }
+      ]
+    },
+    "pr_and_edit_nlp": {
+      "total_prompts": 10,
+      "json_valid_count": 8,
+      "json_validity_pct": 80,
+      "intent_match_count": 8,
+      "intent_accuracy_pct": 80,
+      "core_field_matched": 12,
+      "core_field_total": 12,
+      "core_field_accuracy_pct": 100,
+      "latency": {
+        "count": 8,
+        "min_ms": 2728.21,
+        "mean_ms": 7737.52,
+        "p50_ms": 6439.76,
+        "p95_ms": 16227.75,
+        "p99_ms": 16227.75,
+        "max_ms": 16227.75
+      },
+      "details": [
+        {
+          "id": "PR-01",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": true,
+            "destination": "Hà Nội",
+            "departure_date": "2026-12-20",
+            "return_date": "2026-12-22",
+            "purpose": "Gặp khách hàng khối ngân hàng",
+            "estimated_cost": 4500000
+          },
+          "elapsed_ms": 5060,
+          "error": null
+        },
+        {
+          "id": "PR-02",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": true,
+            "destination": "Đà Nẵng",
+            "departure_date": "2026-12-18",
+            "return_date": null,
+            "purpose": "Tham dự hội thảo công nghệ AWS",
+            "estimated_cost": 3000000
+          },
+          "elapsed_ms": 16227.8,
+          "error": null
+        },
+        {
+          "id": "PR-03",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": true,
+            "destination": "Singapore",
+            "departure_date": "2026-12-25",
+            "return_date": "2026-12-28",
+            "purpose": "họp đối tác chiến lược",
+            "estimated_cost": 0
+          },
+          "elapsed_ms": 6439.8,
+          "error": null
+        },
+        {
+          "id": "PR-04",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": true,
+            "destination": "Phú Quốc",
+            "departure_date": "2026-12-19",
+            "return_date": null,
+            "purpose": "Khảo sát chi nhánh mới",
+            "estimated_cost": 3500000
+          },
+          "elapsed_ms": 7717.4,
+          "error": null
+        },
+        {
+          "id": "PR-05",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": true,
+            "destination": "Tokyo",
+            "departure_date": "2026-12-27",
+            "return_date": "2026-12-30",
+            "purpose": "Onboarding partner",
+            "estimated_cost": 0
+          },
+          "elapsed_ms": 8794.8,
+          "error": null
+        },
+        {
+          "id": "PR-06",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": true,
+            "destination": "Kuala Lumpur",
+            "departure_date": "2026-12-21",
+            "return_date": null,
+            "purpose": "check operation",
+            "estimated_cost": 0
+          },
+          "elapsed_ms": 3188.9,
+          "error": null
+        },
+        {
+          "id": "PR-07",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": false,
+            "destination": "",
+            "departure_date": null,
+            "return_date": null,
+            "purpose": "",
+            "estimated_cost": 0
+          },
+          "elapsed_ms": 11743.4,
+          "error": null
+        },
+        {
+          "id": "PR-08",
+          "kind": "PR",
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_pr_request": false,
+            "destination": "",
+            "departure_date": "",
+            "return_date": null,
+            "purpose": "",
+            "estimated_cost": 0
+          },
+          "elapsed_ms": 2728.2,
+          "error": null
+        },
+        {
+          "id": "EDIT-01",
+          "kind": "EDIT",
+          "json_valid": false,
+          "intent_ok": false,
+          "got": null,
+          "elapsed_ms": 0,
+          "error": "OpenRouter Error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+        },
+        {
+          "id": "EDIT-02",
+          "kind": "EDIT",
+          "json_valid": false,
+          "intent_ok": false,
+          "got": null,
+          "elapsed_ms": 0,
+          "error": "OpenRouter Error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+        }
+      ]
+    }
+  }
+}

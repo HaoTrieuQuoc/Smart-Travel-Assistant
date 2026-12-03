@@ -53,6 +53,7 @@ docs/*
 !docs/diagrams/**
 !docs/Idea.md
 !docs/idea.md
+!docs/BENCHMARK_RESULTS.md
 
 
 # demo-studio

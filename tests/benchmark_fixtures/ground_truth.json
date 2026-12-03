@@ -1,0 +1,304 @@
+{
+  "generated_at": "2026-12-03T16:25:50.705Z",
+  "render_backend": "playwright-chromium",
+  "positives": [
+    {
+      "id": "ticket_01",
+      "file": "ticket_01_vn_domestic.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Nguyen Minh Anh",
+        "airline": "Vietnam Airlines",
+        "flight_number": "VN214",
+        "departure_iata": "SGN",
+        "arrival_iata": "HAN",
+        "departure_time": "2026-12-10 08:30",
+        "pnr": "VN8K2P",
+        "ticket_class": "Economy",
+        "ticket_price": "1850000"
+      }
+    },
+    {
+      "id": "ticket_02",
+      "file": "ticket_02_vj_dad.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Tran Thi Thu Ha",
+        "airline": "Vietjet Air",
+        "flight_number": "VJ132",
+        "departure_iata": "SGN",
+        "arrival_iata": "DAD",
+        "departure_time": "2026-12-12 14:15",
+        "pnr": "VJ9M4T",
+        "ticket_class": "Economy",
+        "ticket_price": "1290000"
+      }
+    },
+    {
+      "id": "ticket_03",
+      "file": "ticket_03_qh_pqc_business.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Le Quoc Bao",
+        "airline": "Bamboo Airways",
+        "flight_number": "QH204",
+        "departure_iata": "HAN",
+        "arrival_iata": "PQC",
+        "departure_time": "2026-12-14 09:00",
+        "pnr": "QH7B5N",
+        "ticket_class": "Business",
+        "ticket_price": "4200000"
+      }
+    },
+    {
+      "id": "ticket_04",
+      "file": "ticket_04_ak_kul_noprice.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Pham Hoang Nam",
+        "airline": "Airasia",
+        "flight_number": "AK521",
+        "departure_iata": "SGN",
+        "arrival_iata": "KUL",
+        "departure_time": "2026-12-16 11:25",
+        "pnr": "AK3X9Q",
+        "ticket_class": "Economy",
+        "ticket_price": "Chưa rõ"
+      }
+    },
+    {
+      "id": "ticket_05",
+      "file": "ticket_05_sq_sin_business.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Vo Thanh Tung",
+        "airline": "Singapore Airlines",
+        "flight_number": "SQ177",
+        "departure_iata": "SGN",
+        "arrival_iata": "SIN",
+        "departure_time": "2026-12-18 12:15",
+        "pnr": "SQ6L8W",
+        "ticket_class": "Business",
+        "ticket_price": "9650000"
+      }
+    },
+    {
+      "id": "ticket_06",
+      "file": "ticket_06_nh_nrt.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Doan Ngoc Mai",
+        "airline": "All Nippon Airways",
+        "flight_number": "NH834",
+        "departure_iata": "SGN",
+        "arrival_iata": "NRT",
+        "departure_time": "2026-12-20 07:05",
+        "pnr": "NH4R7Y",
+        "ticket_class": "Economy",
+        "ticket_price": "12400000"
+      }
+    },
+    {
+      "id": "ticket_07",
+      "file": "ticket_07_ke_icn_noprice.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Hoang Duc Thinh",
+        "airline": "Korean Air",
+        "flight_number": "KE476",
+        "departure_iata": "HAN",
+        "arrival_iata": "ICN",
+        "departure_time": "2026-12-21 23:30",
+        "pnr": "KE5V2M",
+        "ticket_class": "Economy",
+        "ticket_price": "Chưa rõ"
+      }
+    },
+    {
+      "id": "ticket_08",
+      "file": "ticket_08_vn_pqc.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Bui Khanh Linh",
+        "airline": "Vietnam Airlines",
+        "flight_number": "VN1825",
+        "departure_iata": "SGN",
+        "arrival_iata": "PQC",
+        "departure_time": "2026-12-23 16:40",
+        "pnr": "VN2Z8C",
+        "ticket_class": "Economy",
+        "ticket_price": "1620000"
+      }
+    },
+    {
+      "id": "ticket_09",
+      "file": "ticket_09_pdf_vn_han.pdf",
+      "type": "pdf",
+      "mimeType": "application/pdf",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Dang Van Hung",
+        "airline": "Vietnam Airlines",
+        "flight_number": "VN240",
+        "departure_iata": "SGN",
+        "arrival_iata": "HAN",
+        "departure_time": "2026-12-11 10:00",
+        "pnr": "VN4D9K",
+        "ticket_class": "Economy",
+        "ticket_price": "2150000"
+      }
+    },
+    {
+      "id": "ticket_10",
+      "file": "ticket_10_pdf_sq_sin.pdf",
+      "type": "pdf",
+      "mimeType": "application/pdf",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Trinh My Linh",
+        "airline": "Singapore Airlines",
+        "flight_number": "SQ185",
+        "departure_iata": "SGN",
+        "arrival_iata": "SIN",
+        "departure_time": "2026-12-15 15:55",
+        "pnr": "SQ9P3J",
+        "ticket_class": "Business",
+        "ticket_price": "10800000"
+      }
+    },
+    {
+      "id": "ticket_11",
+      "file": "ticket_11_pdf_vj_dad_noprice.pdf",
+      "type": "pdf",
+      "mimeType": "application/pdf",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Ngo Gia Huy",
+        "airline": "Vietjet Air",
+        "flight_number": "VJ638",
+        "departure_iata": "SGN",
+        "arrival_iata": "DAD",
+        "departure_time": "2026-12-17 18:20",
+        "pnr": "VJ7C1R",
+        "ticket_class": "Economy",
+        "ticket_price": "Chưa rõ"
+      }
+    },
+    {
+      "id": "ticket_12",
+      "file": "ticket_12_pdf_nh_nrt.pdf",
+      "type": "pdf",
+      "mimeType": "application/pdf",
+      "expected": {
+        "is_flight_ticket": true,
+        "passenger_name": "Ly Thanh Son",
+        "airline": "All Nippon Airways",
+        "flight_number": "NH892",
+        "departure_iata": "HAN",
+        "arrival_iata": "NRT",
+        "departure_time": "2026-12-19 00:35",
+        "pnr": "NH2W6E",
+        "ticket_class": "Economy",
+        "ticket_price": "13500000"
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "id": "neg_01",
+      "file": "neg_01_receipt.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "category": "restaurant_receipt",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_02",
+      "file": "neg_02_hotel.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "category": "hotel_invoice",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_03",
+      "file": "neg_03_bus_ticket.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "category": "sleeper_bus_ticket",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_04",
+      "file": "neg_04_chat.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "category": "chat_screenshot",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_05",
+      "file": "neg_05_landscape.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "category": "landscape_photo",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_06",
+      "file": "neg_06_architecture.png",
+      "type": "image",
+      "mimeType": "image/png",
+      "category": "building_photo",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_07",
+      "file": "neg_07_restaurant_pdf.pdf",
+      "type": "pdf",
+      "mimeType": "application/pdf",
+      "category": "restaurant_receipt_pdf",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    },
+    {
+      "id": "neg_08",
+      "file": "neg_08_contract_pdf.pdf",
+      "type": "pdf",
+      "mimeType": "application/pdf",
+      "category": "service_contract_pdf",
+      "expected": {
+        "is_flight_ticket": false
+      }
+    }
+  ]
+}
