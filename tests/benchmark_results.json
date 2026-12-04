@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:50:53.767Z",
+  "generated_at": "2026-12-04T07:11:21.344Z",
   "mode": "full-offline-and-live-ai",
   "offline_systems": {
     "lambda_package_bytes": 41979,
@@ -54,78 +54,78 @@
       "positives": 12,
       "negatives": 8,
       "confusion_matrix": {
-        "tp": 11,
+        "tp": 10,
         "fp": 0,
         "tn": 8,
-        "fn": 1
+        "fn": 2
       },
-      "classification_accuracy_pct": 95,
+      "classification_accuracy_pct": 90,
       "precision_pct": 100,
-      "recall_pct": 91.67,
-      "f1_pct": 95.65,
+      "recall_pct": 83.33,
+      "f1_pct": 90.91,
       "non_ticket_rejection_rate_pct": 100,
       "field_level_exact_match_pct": 100,
-      "field_checks_passed": 88,
-      "field_checks_total": 88,
+      "field_checks_passed": 80,
+      "field_checks_total": 80,
       "per_field_accuracy": {
         "passenger_name": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "flight_number": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "departure_iata": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "arrival_iata": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "departure_time": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "pnr": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "ticket_class": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         },
         "ticket_price": {
-          "matched": 11,
-          "total": 11,
+          "matched": 10,
+          "total": 10,
           "accuracy_pct": 100
         }
       },
       "image_ocr_latency": {
         "count": 14,
-        "min_ms": 1705.61,
-        "mean_ms": 3407.28,
-        "p50_ms": 2215.66,
-        "p95_ms": 17663.25,
-        "p99_ms": 17663.25,
-        "max_ms": 17663.25
+        "min_ms": 1493.72,
+        "mean_ms": 2310.59,
+        "p50_ms": 2090.56,
+        "p95_ms": 3911.25,
+        "p99_ms": 3911.25,
+        "max_ms": 3911.25
       },
       "pdf_llm_extraction_latency": {
-        "count": 5,
-        "min_ms": 3823.5,
-        "mean_ms": 9035.19,
-        "p50_ms": 10515.1,
-        "p95_ms": 14356.19,
-        "p99_ms": 14356.19,
-        "max_ms": 14356.19
+        "count": 4,
+        "min_ms": 2014.66,
+        "mean_ms": 7818.67,
+        "p50_ms": 3640.23,
+        "p95_ms": 18042.56,
+        "p99_ms": 18042.56,
+        "max_ms": 18042.56
       },
       "details": [
         {
@@ -134,7 +134,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 3200.8,
+          "elapsed_ms": 2854.5,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -185,7 +185,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 17663.3,
+          "elapsed_ms": 2099.1,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -236,7 +236,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 2541.3,
+          "elapsed_ms": 2090.6,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -287,7 +287,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 2717.7,
+          "elapsed_ms": 1940.6,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -338,7 +338,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 2217.6,
+          "elapsed_ms": 1854.1,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -389,7 +389,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 1930.5,
+          "elapsed_ms": 3085.1,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -440,7 +440,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 2215.7,
+          "elapsed_ms": 1986.2,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -491,7 +491,7 @@
           "type": "image",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 2504.3,
+          "elapsed_ms": 3911.2,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -541,51 +541,10 @@
           "file": "ticket_09_pdf_vn_han.pdf",
           "type": "pdf",
           "expected_positive": true,
-          "predicted_positive": true,
-          "elapsed_ms": 10515.1,
-          "error": null,
-          "field_matches": {
-            "passenger_name": {
-              "expected": "Dang Van Hung",
-              "got": "Dang Van Hung",
-              "match": true
-            },
-            "flight_number": {
-              "expected": "VN240",
-              "got": "VN240",
-              "match": true
-            },
-            "departure_iata": {
-              "expected": "SGN",
-              "got": "SGN",
-              "match": true
-            },
-            "arrival_iata": {
-              "expected": "HAN",
-              "got": "HAN",
-              "match": true
-            },
-            "departure_time": {
-              "expected": "2026-12-11 10:00",
-              "got": "2026-12-11 10:00",
-              "match": true
-            },
-            "pnr": {
-              "expected": "VN4D9K",
-              "got": "VN4D9K",
-              "match": true
-            },
-            "ticket_class": {
-              "expected": "Economy",
-              "got": "Economy",
-              "match": true
-            },
-            "ticket_price": {
-              "expected": "2150000",
-              "got": "2150000",
-              "match": true
-            }
-          }
+          "predicted_positive": false,
+          "elapsed_ms": 0,
+          "error": "No content returned: \n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796367860-l6lIvTccoFNDRRgG3k4c\",\"object\":\"chat.completion\",\"created\":1796367860,\"model\":\"nvidia/nemotron-3.5-lightning:free\",\"provider\":\"Nvidia\"",
+          "field_matches": {}
         },
         {
           "id": "ticket_10",
@@ -593,7 +552,7 @@
           "type": "pdf",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 14356.2,
+          "elapsed_ms": 7577.2,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -645,7 +604,7 @@
           "expected_positive": true,
           "predicted_positive": false,
           "elapsed_ms": 0,
-          "error": "No content returned: \n         \n\n         \n\n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796316180-8XQGFwZd9REsdsXA19lk\",\"object\":\"chat.completion\",\"created\":1796316181,\"model\":\"nvidia/nemotron-3.5-super-vl:free",
+          "error": "No content returned: \n         \n\n         \n\n         \n\n         \n{\"id\":\"gen-1796367903-k4Y1bKjEobs7tNktlQgq\",\"object\":\"chat.completion\",\"created\":1796367903,\"model\":\"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free\",\"pr",
           "field_matches": {}
         },
         {
@@ -654,7 +613,7 @@
           "type": "pdf",
           "expected_positive": true,
           "predicted_positive": true,
-          "elapsed_ms": 3823.5,
+          "elapsed_ms": 18042.6,
           "error": null,
           "field_matches": {
             "passenger_name": {
@@ -705,7 +664,7 @@
           "type": "image",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 2050.7,
+          "elapsed_ms": 1493.7,
           "error": null,
           "field_matches": {}
         },
@@ -715,7 +674,7 @@
           "type": "image",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 1705.6,
+          "elapsed_ms": 2167.4,
           "error": null,
           "field_matches": {}
         },
@@ -725,7 +684,7 @@
           "type": "image",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 1775.5,
+          "elapsed_ms": 1982.6,
           "error": null,
           "field_matches": {}
         },
@@ -735,7 +694,7 @@
           "type": "image",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 1893.8,
+          "elapsed_ms": 1767.3,
           "error": null,
           "field_matches": {}
         },
@@ -745,7 +704,7 @@
           "type": "image",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 3354.5,
+          "elapsed_ms": 2305.5,
           "error": null,
           "field_matches": {}
         },
@@ -755,7 +714,7 @@
           "type": "image",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 1930.7,
+          "elapsed_ms": 2810.4,
           "error": null,
           "field_matches": {}
         },
@@ -765,7 +724,7 @@
           "type": "pdf",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 12178.5,
+          "elapsed_ms": 2014.7,
           "error": null,
           "field_matches": {}
         },
@@ -775,7 +734,7 @@
           "type": "pdf",
           "expected_positive": false,
           "predicted_positive": false,
-          "elapsed_ms": 4302.6,
+          "elapsed_ms": 3640.2,
           "error": null,
           "field_matches": {}
         }
@@ -792,12 +751,12 @@
       "arithmetic_error_count": 0,
       "latency": {
         "count": 20,
-        "min_ms": 3030.62,
-        "mean_ms": 12535.43,
-        "p50_ms": 9351.01,
-        "p95_ms": 25339.37,
-        "p99_ms": 54955.26,
-        "max_ms": 54955.26
+        "min_ms": 3904.29,
+        "mean_ms": 9794.22,
+        "p50_ms": 6543.63,
+        "p95_ms": 21651.59,
+        "p99_ms": 23214.47,
+        "max_ms": 23214.47
       },
       "details": [
         {
@@ -831,7 +790,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 9351,
+          "elapsed_ms": 6370.6,
           "error": null
         },
         {
@@ -852,7 +811,7 @@
           "plan_got": {
             "is_bi_query": true,
             "query_type": "COST_SUMMARY",
-            "group_by": "month",
+            "group_by": null,
             "filters": {
               "month": "2026-11",
               "department": null,
@@ -865,7 +824,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 10476.6,
+          "elapsed_ms": 21555.4,
           "error": null
         },
         {
@@ -899,7 +858,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 16754.5,
+          "elapsed_ms": 5738.4,
           "error": null
         },
         {
@@ -933,7 +892,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 13719.2,
+          "elapsed_ms": 4453.4,
           "error": null
         },
         {
@@ -967,7 +926,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 25339.4,
+          "elapsed_ms": 5264.7,
           "error": null
         },
         {
@@ -1001,14 +960,14 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 4187.2,
+          "elapsed_ms": 21618.4,
           "error": null
         },
         {
           "id": "BI-07",
           "lang": "vi",
           "json_valid": true,
-          "intent_ok": true,
+          "intent_ok": 7,
           "exact_answer_ok": true,
           "expected": {
             "matched_count": 6,
@@ -1021,7 +980,7 @@
           },
           "plan_got": {
             "is_bi_query": true,
-            "query_type": "UPCOMING_FLIGHTS",
+            "query_type": "UPUPCOMING_FLIGHTS",
             "group_by": null,
             "filters": {
               "month": null,
@@ -1035,7 +994,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 6706.1,
+          "elapsed_ms": 8428.6,
           "error": null
         },
         {
@@ -1069,7 +1028,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 3030.6,
+          "elapsed_ms": 6543.6,
           "error": null
         },
         {
@@ -1103,7 +1062,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 11770.3,
+          "elapsed_ms": 14818.5,
           "error": null
         },
         {
@@ -1136,7 +1095,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 9175.8,
+          "elapsed_ms": 6700,
           "error": null
         },
         {
@@ -1170,7 +1129,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 4191.4,
+          "elapsed_ms": 12250.1,
           "error": null
         },
         {
@@ -1203,7 +1162,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 7489.9,
+          "elapsed_ms": 6798,
           "error": null
         },
         {
@@ -1237,13 +1196,14 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 4886,
+          "elapsed_ms": 6950.5,
           "error": null
         },
         {
           "id": "BI-14",
           "lang": "vi",
           "json_valid": true,
+          "intent_ok": true,
           "exact_answer_ok": true,
           "expected": {
             "matched_count": 7,
@@ -1256,8 +1216,8 @@
           },
           "plan_got": {
             "is_bi_query": true,
-            "query_type": "GROUP_BY_DEPARTMENT",
-            "group_by": "department",
+            "query_type": "LIST_TRIPS",
+            "group_by": null,
             "filters": {
               "month": "2026-12",
               "department": "Kinh Doanh",
@@ -1270,14 +1230,13 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 13848.5,
+          "elapsed_ms": 4639.7,
           "error": null
         },
         {
           "id": "BI-15",
           "lang": "vi",
           "json_valid": true,
-          "intent_ok": true,
           "exact_answer_ok": true,
           "expected": {
             "matched_count": 7,
@@ -1290,7 +1249,7 @@
           },
           "plan_got": {
             "is_bi_query": true,
-            "query_type": "LIST_TRIPS",
+            "query_type": "GENERAL_STATS",
             "group_by": null,
             "filters": {
               "month": "2026-12",
@@ -1304,7 +1263,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 54955.3,
+          "elapsed_ms": 21651.6,
           "error": null
         },
         {
@@ -1338,7 +1297,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 18437.2,
+          "elapsed_ms": 5102.9,
           "error": null
         },
         {
@@ -1372,7 +1331,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 6086.7,
+          "elapsed_ms": 4544.7,
           "error": null
         },
         {
@@ -1392,7 +1351,7 @@
           },
           "plan_got": {
             "is_bi_query": true,
-            "query_type": "GROUP_BY_AIRLINE",
+            "query_type": "COST_SUMMARY",
             "group_by": "airline",
             "filters": {
               "month": null,
@@ -1406,7 +1365,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 15046.2,
+          "elapsed_ms": 23214.5,
           "error": null
         },
         {
@@ -1440,7 +1399,7 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 10347.8,
+          "elapsed_ms": 5336.7,
           "error": null
         },
         {
@@ -1474,28 +1433,28 @@
             },
             "limit": 10
           },
-          "elapsed_ms": 4909.1,
+          "elapsed_ms": 3904.3,
           "error": null
         }
       ]
     },
     "pr_and_edit_nlp": {
       "total_prompts": 10,
-      "json_valid_count": 8,
-      "json_validity_pct": 80,
-      "intent_match_count": 8,
-      "intent_accuracy_pct": 80,
-      "core_field_matched": 12,
-      "core_field_total": 12,
+      "json_valid_count": 10,
+      "json_validity_pct": 100,
+      "intent_match_count": 10,
+      "intent_accuracy_pct": 100,
+      "core_field_matched": 16,
+      "core_field_total": 16,
       "core_field_accuracy_pct": 100,
       "latency": {
-        "count": 8,
-        "min_ms": 2728.21,
-        "mean_ms": 7737.52,
-        "p50_ms": 6439.76,
-        "p95_ms": 16227.75,
-        "p99_ms": 16227.75,
-        "max_ms": 16227.75
+        "count": 10,
+        "min_ms": 1136.39,
+        "mean_ms": 6475.62,
+        "p50_ms": 3635.67,
+        "p95_ms": 14782.46,
+        "p99_ms": 14782.46,
+        "max_ms": 14782.46
       },
       "details": [
         {
@@ -1511,7 +1470,7 @@
             "purpose": "Gặp khách hàng khối ngân hàng",
             "estimated_cost": 4500000
           },
-          "elapsed_ms": 5060,
+          "elapsed_ms": 2437.9,
           "error": null
         },
         {
@@ -1527,7 +1486,7 @@
             "purpose": "Tham dự hội thảo công nghệ AWS",
             "estimated_cost": 3000000
           },
-          "elapsed_ms": 16227.8,
+          "elapsed_ms": 3635.7,
           "error": null
         },
         {
@@ -1540,10 +1499,10 @@
             "destination": "Singapore",
             "departure_date": "2026-12-25",
             "return_date": "2026-12-28",
-            "purpose": "họp đối tác chiến lược",
+            "purpose": "Họp đối tác chiến lược",
             "estimated_cost": 0
           },
-          "elapsed_ms": 6439.8,
+          "elapsed_ms": 1136.4,
           "error": null
         },
         {
@@ -1559,7 +1518,7 @@
             "purpose": "Khảo sát chi nhánh mới",
             "estimated_cost": 3500000
           },
-          "elapsed_ms": 7717.4,
+          "elapsed_ms": 3494.7,
           "error": null
         },
         {
@@ -1572,10 +1531,10 @@
             "destination": "Tokyo",
             "departure_date": "2026-12-27",
             "return_date": "2026-12-30",
-            "purpose": "Onboarding partner",
+            "purpose": "partner onboarding",
             "estimated_cost": 0
           },
-          "elapsed_ms": 8794.8,
+          "elapsed_ms": 3582.4,
           "error": null
         },
         {
@@ -1588,10 +1547,10 @@
             "destination": "Kuala Lumpur",
             "departure_date": "2026-12-21",
             "return_date": null,
-            "purpose": "check operation",
+            "purpose": "kiểm tra vận hành kho",
             "estimated_cost": 0
           },
-          "elapsed_ms": 3188.9,
+          "elapsed_ms": 12507.7,
           "error": null
         },
         {
@@ -1607,7 +1566,7 @@
             "purpose": "",
             "estimated_cost": 0
           },
-          "elapsed_ms": 11743.4,
+          "elapsed_ms": 10233.1,
           "error": null
         },
         {
@@ -1617,32 +1576,62 @@
           "intent_ok": true,
           "got": {
             "is_pr_request": false,
-            "destination": "",
-            "departure_date": "",
+            "destination": null,
+            "departure_date": null,
             "return_date": null,
             "purpose": "",
             "estimated_cost": 0
           },
-          "elapsed_ms": 2728.2,
+          "elapsed_ms": 5205,
           "error": null
         },
         {
           "id": "EDIT-01",
           "kind": "EDIT",
-          "json_valid": false,
-          "intent_ok": false,
-          "got": null,
-          "elapsed_ms": 0,
-          "error": "OpenRouter Error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_edit_request": true,
+            "updated_fields": {
+              "passenger_name": "Nguyen Van A",
+              "airline": "Vietnam Airlines",
+              "flight_number": "VN216",
+              "departure_iata": "SGN",
+              "arrival_iata": "HAN",
+              "departure_time": "2026-12-12 14:30",
+              "arrival_time": "2026-12-12 10:40",
+              "pnr": "ABC123",
+              "ticket_class": "Economy",
+              "ticket_price": "1850000"
+            },
+            "explanation": "Chỉnh sửa số hiệu chuyến bay thành VN216 và giờ cất cánh thành 14:30 ngày 2026-12-12."
+          },
+          "elapsed_ms": 14782.5,
+          "error": null
         },
         {
           "id": "EDIT-02",
           "kind": "EDIT",
-          "json_valid": false,
-          "intent_ok": false,
-          "got": null,
-          "elapsed_ms": 0,
-          "error": "OpenRouter Error: Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit"
+          "json_valid": true,
+          "intent_ok": true,
+          "got": {
+            "is_edit_request": true,
+            "updated_fields": {
+              "passenger_name": "Tran Thi B",
+              "airline": "Bamboo Airways",
+              "flight_number": "QH204",
+              "departure_iata": "HAN",
+              "arrival_iata": "PQC",
+              "departure_time": "2026-12-14 09:00",
+              "arrival_time": "2026-12-14 11:10",
+              "pnr": "XYZ789",
+              "ticket_class": "Business",
+              "ticket_price": "4500000"
+            },
+            "explanation": "Cập nhật hạng vé lên Business và giá vé thành 4500000 cho chuyến TRIP-202612-022."
+          },
+          "elapsed_ms": 7741,
+          "error": null
         }
       ]
     }

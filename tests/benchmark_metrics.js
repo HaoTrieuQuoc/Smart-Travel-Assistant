@@ -3,6 +3,7 @@
  * Usage:
  *   node tests/benchmark_metrics.js                # Full Offline + Live OpenRouter AI Eval
  *   node tests/benchmark_metrics.js --offline-only # Offline Systems Benchmark only
+ *   node tests/benchmark_metrics.js --live-only    # Reuse Offline Systems + Run Live AI Eval
  */
 
 const fs = require('fs');
@@ -15,6 +16,7 @@ const FIXTURES_DIR = path.join(__dirname, 'benchmark_fixtures');
 const RESULTS_JSON_PATH = path.join(__dirname, 'benchmark_results.json');
 const RESULTS_MD_PATH = path.join(ROOT_DIR, 'docs', 'BENCHMARK_RESULTS.md');
 const OFFLINE_ONLY = process.argv.includes('--offline-only');
+const LIVE_ONLY = process.argv.includes('--live-only');
 
 // ----------------------------------------------------------------------------
 // 1. Load .env safely (zero external deps, never logs secrets)
@@ -141,18 +143,23 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function callWithRetry(fn, label, maxRetries = 3) {
+async function callWithRetry(fn, label, maxRetries = 1, timeoutMs = 45000) {
   let attempt = 0;
   while (true) {
     attempt++;
+    let timerId;
     try {
       const start = process.hrtime.bigint();
-      const result = await fn();
+      const timeoutPromise = new Promise((_, reject) => {
+        timerId = setTimeout(() => reject(new Error(`Timeout after ${timeoutMs}ms`)), timeoutMs);
+      });
+      const result = await Promise.race([fn(), timeoutPromise]);
       const elapsedMs = Number(process.hrtime.bigint() - start) / 1e6;
       return { result, elapsedMs, attempts: attempt };
     } catch (err) {
       const msg = String(err && err.message ? err.message : err);
-      const isRetryable = /429|rate|timeout|ECONNRESET|ETIMEDOUT|502|503|504|Parse JSON|No content/i.test(msg);
+      const isDailyQuota = /free-models-per-day/i.test(msg);
+      const isRetryable = !isDailyQuota && /429|rate|timeout|ECONNRESET|ETIMEDOUT|502|503|504|Parse JSON|No content/i.test(msg);
       if (attempt <= maxRetries && isRetryable) {
         const waitMs = 2500 * Math.pow(2, attempt - 1);
         console.warn(`[Retry ${attempt}/${maxRetries}] ${label}: ${msg.slice(0, 120)} (waiting ${waitMs}ms)`);
@@ -160,6 +167,8 @@ async function callWithRetry(fn, label, maxRetries = 3) {
         continue;
       }
       throw err;
+    } finally {
+      if (timerId) clearTimeout(timerId);
     }
   }
 }
@@ -715,7 +724,14 @@ async function main() {
   const sampleTrips50 = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'sample_trips_50.json'), 'utf8'));
   const nlpBiDataset = JSON.parse(fs.readFileSync(path.join(FIXTURES_DIR, 'nlp_bi_dataset.json'), 'utf8'));
 
-  const offlineSystems = await runOfflineBenchmark(groundTruth, sampleTrips50);
+  let offlineSystems;
+  if (LIVE_ONLY && fs.existsSync(RESULTS_JSON_PATH)) {
+    const existing = JSON.parse(fs.readFileSync(RESULTS_JSON_PATH, 'utf8'));
+    offlineSystems = existing.offline_systems;
+    console.log('\nReusing existing Part A offline_systems metrics (--live-only enabled).');
+  } else {
+    offlineSystems = await runOfflineBenchmark(groundTruth, sampleTrips50);
+  }
   let liveAiEval = null;
 
   if (!OFFLINE_ONLY) {

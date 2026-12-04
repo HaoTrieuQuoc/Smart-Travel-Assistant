@@ -10,6 +10,7 @@
     "benchmark:fixtures": "node tests/generate_benchmark_fixtures.js",
     "benchmark": "node tests/benchmark_metrics.js",
     "benchmark:offline": "node tests/benchmark_metrics.js --offline-only",
+    "benchmark:live": "node tests/benchmark_metrics.js --live-only",
     "test:pr": "node scripts/test_ai_pr.js",
     "init:sheets": "node scripts/init_and_test.js",
     "sync:audit": "node scripts/sync_and_audit.js",
