@@ -35,9 +35,12 @@ function callOpenRouter(payload) {
           if (parsed.error) {
             return reject(new Error(`OpenRouter Error: ${parsed.error.message || JSON.stringify(parsed.error)}`));
           }
-          const content = parsed.choices?.[0]?.message?.content;
+          const choice = parsed.choices?.[0];
+          const content = choice?.message?.content;
           if (!content) {
-            return reject(new Error(`No content returned: ${body.substring(0, 200)}`));
+            const finishReason = choice?.finish_reason || 'unknown';
+            const hasReasoning = Boolean(choice?.message?.reasoning);
+            return reject(new Error(`No content returned (finish_reason=${finishReason}, has_reasoning=${hasReasoning}): ${body.substring(0, 200)}`));
           }
           resolve(content);
         } catch (err) {
@@ -256,6 +259,7 @@ Trả về DUY NHẤT một JSON hợp lệ (không kèm markdown ngoài json):
       { role: 'system', content: 'Always return strict valid JSON only without markdown explanation.' },
       { role: 'user', content: prompt }
     ],
+    reasoning: { effort: 'none' },
     temperature: 0.1,
     max_tokens: 1000
   };
@@ -291,6 +295,7 @@ Hãy phân tích và trả về DUY NHẤT một JSON hợp lệ (không kèm ma
       { role: 'system', content: 'You are an enterprise flight PR assistant. Always respond with strict valid JSON.' },
       { role: 'user', content: prompt }
     ],
+    reasoning: { effort: 'none' },
     temperature: 0.2
   };
 
@@ -331,6 +336,7 @@ Chỉ trả về DUY NHẤT một chuỗi JSON hợp lệ với đầy đủ cá
       { role: 'system', content: 'You are an air ticket data editor. Always return strict JSON only without explanation.' },
       { role: 'user', content: prompt }
     ],
+    reasoning: { effort: 'none' },
     temperature: 0.1
   };
 
@@ -376,6 +382,7 @@ Hãy phân tích và trả về các trường cần sửa đổi thành JSON th
       { role: 'system', content: 'Always return strict valid JSON only without markdown explanation.' },
       { role: 'user', content: prompt }
     ],
+    reasoning: { effort: 'none' },
     temperature: 0.1
   };
 
@@ -418,6 +425,7 @@ Hãy phân tích câu hỏi và trả về DUY NHẤT một JSON hợp lệ (kh�
       { role: 'system', content: 'You are an enterprise BI query planner. Always return strict valid JSON only.' },
       { role: 'user', content: prompt }
     ],
+    reasoning: { effort: 'none' },
     temperature: 0.1
   };
 
@@ -455,6 +463,7 @@ Quy tắc bắt buộc:
       { role: 'system', content: 'You are a concise Vietnamese enterprise FinOps analyst. Never use emojis. Never invent numbers.' },
       { role: 'user', content: prompt }
     ],
+    reasoning: { effort: 'none' },
     temperature: 0.2,
     max_tokens: 300
   };

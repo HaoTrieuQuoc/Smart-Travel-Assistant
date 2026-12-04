@@ -983,6 +983,17 @@ try {
   } else {
     recordTest('TC-OCR-05', 'PDF Ticket Extraction', `Unexpected PDF text: ${extractedPdfText}`, 'FAIL');
   }
+
+  // TC-OCR-06: All OpenRouter payload builders disable reasoning effort to prevent empty content
+  const fs = require('fs');
+  const path = require('path');
+  const aiServiceSrc = fs.readFileSync(path.join(__dirname, '..', 'lambda', 'ai_ocr_service.js'), 'utf8');
+  const reasoningNoneMatches = aiServiceSrc.match(/reasoning:\s*\{\s*effort:\s*'none'\s*\}/g) || [];
+  if (reasoningNoneMatches.length >= 7) {
+    recordTest('TC-OCR-06', 'OpenRouter Payload Guard', `All ${reasoningNoneMatches.length} OpenRouter calls configure reasoning: { effort: 'none' }`, 'PASS');
+  } else {
+    recordTest('TC-OCR-06', 'OpenRouter Payload Guard', `Expected >= 7 calls with reasoning: { effort: 'none' }, found ${reasoningNoneMatches.length}`, 'FAIL');
+  }
 } catch (e) {
   recordTest('TC-OCR-01', 'Image Classification', 'OCR classification test exception', 'FAIL', e.message);
 }
